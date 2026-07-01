@@ -159,11 +159,11 @@ const SFX={
   },
 
   // ── Attacks ────────────────────────────────────────────────────
-  slash()  { this._tone(380,'sawtooth',0.13,0.5,130); },
-  thrust() { this._tone(600,'sine',0.22,0.4,170); this._noise(0.1,0.25,900,2); },
-  whirl()  { for(let i=0;i<3;i++) this._tone(280+i*50,'triangle',0.18,0.3,200,i*0.04); },
-  smash()  { this._tone(85,'sawtooth',0.32,0.7,38); this._noise(0.28,0.55,180,0.5); },
-  rapid()  { this._tone(720,'square',0.07,0.35,520); },
+  slash()  { this._tone(320,'triangle',0.11,0.22,110); },
+  thrust() { this._tone(520,'sine',0.18,0.2,150); this._noise(0.08,0.12,800,2); },
+  whirl()  { for(let i=0;i<3;i++) this._tone(260+i*40,'triangle',0.14,0.15,180,i*0.04); },
+  smash()  { this._tone(80,'triangle',0.25,0.28,36); this._noise(0.2,0.2,160,0.5); },
+  rapid()  { this._tone(680,'triangle',0.06,0.15,480); },
 
   // ── Hit feedback ───────────────────────────────────────────────
   hit()    { this._noise(0.07,0.45,1800,4); },

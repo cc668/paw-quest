@@ -170,7 +170,7 @@ const SFX={
   crit()   { this._noise(0.05,0.18,2500,5); this._tone(800,'sine',0.1,0.18,1200); },
 
   // ── Player ────────────────────────────────────────────────────
-  playerHurt(){ this._tone(175,'sawtooth',0.22,0.55,90); },
+  playerHurt(){ this._tone(160,'triangle',0.18,0.2,80); },
   levelUp() {
     [523,659,784,1047].forEach((f,i)=>this._tone(f,'sine',0.16,0.45,null,i*0.08));
   },

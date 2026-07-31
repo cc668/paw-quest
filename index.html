@@ -219,6 +219,16 @@ const SFX={
   explode(){ this._noise(0.38,0.7,220,0.45); this._tone(75,'sawtooth',0.32,0.5,28); },
 };
 
+// iOS resumes AudioContext on every touch so it never stays suspended
+['touchstart','touchend','pointerdown'].forEach(ev=>{
+  document.addEventListener(ev, ()=>{
+    if(SFX._ctx && SFX._ctx.state==='suspended') SFX._ctx.resume();
+  }, {passive:true, capture:true});
+});
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden && SFX._ctx && SFX._ctx.state==='suspended') SFX._ctx.resume();
+});
+
 // ── Pre-rendered terrain background (built once, drawn each frame) ────────────
 let _bgCanvas = null;
 function _buildBg(){

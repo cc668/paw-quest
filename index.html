@@ -90,13 +90,19 @@ canvas {
   const hint=document.getElementById('hint');
 
   if(sessionStorage.getItem('pq_auth')===HASH){
-    unlock(); return;
+    unlock();
+    // Audio can't auto-unlock without a gesture — resume on first tap
+    const _once=()=>{ try{ SFX._ac(); }catch(e){} canvas.removeEventListener('pointerdown',_once); };
+    canvas.addEventListener('pointerdown',_once);
+    return;
   }
 
   function unlock(){
     gate.style.display='none';
     canvas.style.display='block';
     if(hint) hint.style.display='';
+    // Unlock Web Audio — must happen inside a user gesture
+    try{ SFX._ac(); }catch(e){}
   }
   function attempt(){
     const val=input.value.trim();
